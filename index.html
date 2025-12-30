@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elegant Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Заголовок -->
+      <div class="title-bar">
+        <div class="title">
+          <i class="fas fa-chart-line"></i>
+          <span>Elegant Monitor</span>
+        </div>
+        <div class="window-controls">
+          <button id="minimize-btn" class="control-btn">
+            <i class="fas fa-minus"></i>
+          </button>
+          <button id="fullscreen-btn" class="control-btn">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button id="close-btn" class="control-btn close-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Основной контент -->
+      <div class="content">
+        <!-- CPU -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-microchip"></i>
+            <h3>Процессор</h3>
+          </div>
+          <div class="card-content">
+            <div class="stat">
+              <span class="stat-label">Использование:</span>
+              <span class="stat-value" id="cpu-usage">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="cpu-progress"></div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Ядра:</span>
+                <span class="stat-value" id="cpu-cores">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Температура:</span>
+                <span class="stat-value" id="cpu-temp">0°C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Память -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-memory"></i>
+            <h3>Память</h3>
+          </div>
+          <div class="card-content">
+            <div class="stat">
+              <span class="stat-label">Использовано:</span>
+              <span class="stat-value" id="mem-usage">0/0 GB</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="mem-progress"></div>
+            </div>
+            <div class="percentage" id="mem-percentage">0%</div>
+          </div>
+        </div>
+
+        <!-- Диск -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-hdd"></i>
+            <h3>Диск</h3>
+          </div>
+          <div class="card-content">
+            <div class="stat">
+              <span class="stat-label">Использовано:</span>
+              <span class="stat-value" id="disk-usage">0/0 GB</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="disk-progress"></div>
+            </div>
+            <div class="percentage" id="disk-percentage">0%</div>
+          </div>
+        </div>
+
+        <!-- Сеть -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-network-wired"></i>
+            <h3>Сеть</h3>
+          </div>
+          <div class="card-content">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <i class="fas fa-download"></i>
+                <span class="stat-label">Прием:</span>
+                <span class="stat-value" id="network-rx">0 KB/s</span>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-upload"></i>
+                <span class="stat-label">Передача:</span>
+                <span class="stat-value" id="network-tx">0 KB/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Процессы -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-tasks"></i>
+            <h3>Процессы</h3>
+          </div>
+          <div class="card-content">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Всего:</span>
+                <span class="stat-value" id="processes-total">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Активные:</span>
+                <span class="stat-value" id="processes-running">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Самые нагружающие приложения -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-fire"></i>
+            <h3>Топ-3 приложения</h3>
+          </div>
+          <div class="card-content">
+            <div class="top-apps-list" id="top-apps-list">
+              <div class="top-app-item">
+                <div class="app-info">
+                  <span class="app-name">Приложение 1</span>
+                  <span class="app-usage">0% CPU</span>
+                </div>
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="top-app-item">
+                <div class="app-info">
+                  <span class="app-name">Приложение 2</span>
+                  <span class="app-usage">0% CPU</span>
+                </div>
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="top-app-item">
+                <div class="app-info">
+                  <span class="app-name">Приложение 3</span>
+                  <span class="app-usage">0% CPU</span>
+                </div>
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Общая нагрузка:</span>
+                <span class="stat-value" id="top-apps-total">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Футер -->
+      <div class="footer">
+        <span id="time"></span>
+        <span class="uptime" id="uptime"></span>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
